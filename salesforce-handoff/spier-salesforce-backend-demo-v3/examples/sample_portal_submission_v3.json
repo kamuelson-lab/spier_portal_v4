@@ -1,0 +1,21 @@
+{
+  "recordType": "Portal_Submission__c",
+  "Submission_Type__c": "Community Post",
+  "Primary_Vendor_Type__c": "Provider organization",
+  "Secondary_Role__c": "Provider / Care Team",
+  "Organization_or_Self_Entry__c": "North River Health",
+  "Contact_Name__c": "INSERT_CONTACT_NAME",
+  "Contact_Email__c": "INSERT_EMAIL",
+  "Okay_To_Contact__c": true,
+  "Public_Display_Permission__c": "Okay to display with review",
+  "Anonymity_Preference__c": "Anonymous to public",
+  "Care_Stage_Applicable__c": true,
+  "Care_Stage__c": "Transition",
+  "Tool_or_Workflow_Component__c": "Transition packet",
+  "Primary_EHR_Vendor__c": "Epic",
+  "Primary_EHR_Product__c": "Epic Ambulatory",
+  "Primary_EHR_Version__c": "INSERT_VERSION",
+  "Submission_Body__c": "We need a clearer way to show when the handoff packet was sent, received, and tied to the next appointment.",
+  "Routing_Queue__c": "Provider Queue",
+  "Moderation_Status__c": "Pending review"
+}

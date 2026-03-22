@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Care Workflows • SPiER</title>
+  <meta name="description" content="SPiER portal working draft version 4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  
+</head>
+<body>
+  <header class="site-header"><div class="nav-shell"><a href="index.html" class="brand" aria-label="SPiER home"><span>SP</span><span class="brand-i"><span class="brand-i-dot"></span>i</span><span>ER</span></a><button class="menu-toggle" aria-label="Open menu">Menu</button><nav class="nav-links"><a class="" href="index.html">Home</a><a class="" href="start-here.html">Start Here</a><a class="" href="find-your-ehr.html">Find Your EHR</a><a class="active" href="workflows.html">Care Workflows</a><a class="" href="community.html">Community</a><a class="" href="partners.html">Partner with SPiER</a><a class="" href="faq.html">FAQ</a><a class="" href="contact.html">Contact</a></nav></div></header>
+  <main class="container">
+    
+<section class="hero compact">
+  <div class="kicker">Care workflows</div>
+  <h1>Organize the build by care stage, not by tool.</h1>
+  <p class="lead">This page is the care-stage front door. Each stage should explain why it exists, what the system must capture, which tools usually live there, what resources are available now, and what SPiER still needs to hear from the field.</p>
+</section>
+
+<section class="section">
+  <div class="stage-grid">
+<a class="stage-card" href="stage-screen.html"><div class="stage-number">1</div><h3>Screen</h3><p>Preserve the source form and create the signals that launch what comes next.</p></a><a class="stage-card" href="stage-assess.html"><div class="stage-number">2</div><h3>Assess</h3><p>Capture the clinical detail that turns a positive screen into action.</p></a><a class="stage-card" href="stage-formulate.html"><div class="stage-number">3</div><h3>Formulate</h3><p>Make clinician judgment and current level of concern visible.</p></a><a class="stage-card" href="stage-plan.html"><div class="stage-number">4</div><h3>Plan</h3><p>Create a living safety plan and patient-facing artifact.</p></a><a class="stage-card" href="stage-transition.html"><div class="stage-number">5</div><h3>Transition</h3><p>Package the handoff, appointment, and consent-aware next steps.</p></a><a class="stage-card" href="stage-follow-up.html"><div class="stage-number">6</div><h3>Follow-Up</h3><p>Track first outreach, contact cadence, and missed-step recovery.</p></a><a class="stage-card" href="stage-monitor.html"><div class="stage-number">7</div><h3>Monitor</h3><p>Keep an active cohort view with overdue steps and escalation.</p></a><a class="stage-card" href="stage-report-exchange.html"><div class="stage-number">8</div><h3>Report / Exchange</h3><p>Support measure-ready outputs and portable exchange artifacts.</p></a>
+  </div>
+</section>
+
+<section class="section two-col">
+  <article class="card">
+    <h2>What every care-stage page should do</h2>
+    <div class="timeline-item"><h4>Explain why the stage exists</h4><p>Use plain language to show why the stage matters in the care journey, not just in the data model.</p></div>
+    <div class="timeline-item"><h4>Show the required outputs</h4><p>Tie the stage back to the minimum dataset, build kits, and implementation packet so the page is concretely useful.</p></div>
+    <div class="timeline-item"><h4>List relevant tools and resources</h4><p>Show the tools that often live in the stage and attach the guides, build kits, and packets that belong there.</p></div>
+    <div class="timeline-item"><h4>Invite structured feedback</h4><p>Give vendors, providers, and lived-experience contributors a clean way to say what works, what is difficult, and what should change.</p></div>
+  </article>
+  <aside class="aside">
+    <h3 style="margin-top:0">Current working files attached in V3</h3>
+    <ul class="mini-list">
+      <li>Implementation packet v1.0</li>
+      <li>Care-stage workflow and architecture package</li>
+      <li>Care-stage requirements</li>
+      <li>ASQ build kit</li>
+      <li>C-SSRS screener build kit</li>
+    </ul>
+    <div class="keyline"></div>
+    <p class="small">A future version should also attach the FHIR / JSON artifacts beside the tool build kits and stage pages so visitors do not have to hunt for them in a separate technical vault.</p>
+  </aside>
+</section>
+
+<section class="section">
+  <div class="callout">
+    <div class="eyebrow">Why this matters for Salesforce</div>
+    <h2 style="margin-top:0">A clean care-stage structure makes the content model easier to manage later.</h2>
+    <div class="grid cards-3" style="margin-top:16px">
+      <article class="route-box"><h3>Reusable stage pages</h3><p class="small">The same page model can work across tools, products, and settings because it is organized around outputs rather than one instrument.</p></article>
+      <article class="route-box"><h3>Structured resource placement</h3><p class="small">Build kits, packets, webinars, and event records can all be tagged to a care stage and surfaced automatically.</p></article>
+      <article class="route-box"><h3>Better routing for submissions</h3><p class="small">Every feedback submission can capture the care stage directly, making reporting and follow-up cleaner on the backend.</p></article>
+    </div>
+  </div>
+</section>
+
+    <section class="footer"><strong>Prototype note:</strong> This V4 draft is still a static GitHub Pages prototype. Forms are illustrative and meant to show routing, required fields, community moderation rules, and page structure before Salesforce build-out.<div class="footer-links"><a href="training.html">Resources & Events</a><a href="share-your-experience.html">Share Feedback</a><a href="salesforce-builder-handoff.html">Salesforce Handoff</a><a href="https://www.linkedin.com/showcase/spier-suicideprevention/">SPiER on LinkedIn</a></div><div class="small" style="margin-top:10px">© <span id="year"></span> SPiER working draft</div></section>
+  </main>
+  <div class="prototype-badge">Prototype v4</div>
+  <script src="assets/script.js"></script>
+</body>
+</html>

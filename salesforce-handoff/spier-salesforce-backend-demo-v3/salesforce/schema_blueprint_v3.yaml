@@ -1,0 +1,205 @@
+standard_layer:
+  Account:
+    description: Organization-level master records using record types for EHR Vendor,
+      Health IT Vendor, HIE / Exchange Partner, Provider Organization, Research &
+      Evaluation, Funder / Supporter, Implementation Partner, Professional Network
+      / Conference, and Internal.
+    record_types:
+    - EHR vendor
+    - Health IT vendor (non-EHR)
+    - HIE / exchange partner
+    - Provider organization
+    - Research & evaluation partner
+    - Funder / sponsor / supporter
+    - Implementation / technical services partner
+    - Professional network / conference / association
+    - Internal
+    key_fields:
+    - Vendor_Type__c
+    - Vendor_Domain__c
+    - Primary_EHR_Vendor__c
+    - Primary_EHR_Product__c
+    - Primary_EHR_Version__c
+    - Settings_Served__c
+    - Engagement_Status__c
+    - Public_Display_Permission__c
+  Contact:
+    description: People tied to organizations, plus optional individual contributors
+      if Person Accounts are not used.
+    key_fields:
+    - Role__c
+    - Related_Account__c
+    - Okay_To_Contact__c
+    - Community_Contributor_Flag__c
+  Person_Account_or_Contact_only:
+    description: Architecture decision for community / advocacy / lived experience
+      individuals.
+    key_fields:
+    - '[INSERT decision on Person Accounts]'
+helper_layer:
+  EHR_Product_Map__c:
+    description: Normalized product / edition helper based on current EHR_Product_Map
+      v2.
+    key_fields:
+    - Vendor_Account__c
+    - Product_or_Edition__c
+    - Dropdown_Recommendation__c
+    - Version_Handling__c
+  Ecosystem_Relationship__c:
+    description: Optional many-to-many relationship object connecting non-EHR records
+      back to an umbrella EHR, provider, or pilot.
+    key_fields:
+    - From_Account__c
+    - To_Account__c
+    - Relationship_Type__c
+    - Primary_Flag__c
+    - Notes__c
+  Event_or_Channel__c:
+    description: Structured event, conference, webinar, association, or dissemination
+      channel record.
+    key_fields:
+    - Name
+    - Channel_Type__c
+    - Event_Date__c
+    - Related_Account__c
+    - Public_URL__c
+    - Display_Status__c
+ehr_milestone_layer:
+  SPiER_Implementation__c:
+    description: One EHR implementation program / use case.
+    key_fields:
+    - Implementation_Name__c
+    - Account__c
+    - Primary_Product__c
+    - Primary_Version__c
+    - Setting_Profile__c
+    - Implementation_Channel__c
+    - Overall_Status__c
+    - Current_Stage__c
+  Stage_Instance__c:
+    description: Exactly 8 stage cards under each EHR implementation.
+    key_fields:
+    - Implementation__c
+    - Stage_Code__c
+    - Stage_Order__c
+    - Milestone_Name__c
+    - Status__c
+    - Health_RAG__c
+    - Percent_Complete__c
+    - Required_Output_Range__c
+  Requirement_Status__c:
+    description: SSC-001 through SSC-048 requirement records and evidence state.
+    key_fields:
+    - Stage_Instance__c
+    - Requirement_Id__c
+    - Data_Element__c
+    - Status__c
+    - Evidence_Status__c
+    - Exception_Flag__c
+  Tool_Selection__c:
+    description: Selected local tools / forms / packages for each stage.
+    key_fields:
+    - Implementation__c
+    - Tool_Name__c
+    - Core_Stage__c
+    - Build_Pattern__c
+  Evidence_Artifact__c:
+    description: Artifacts proving build, workflow, report output, or UAT.
+    key_fields:
+    - Implementation__c
+    - Stage_Instance__c
+    - Artifact_Type__c
+    - URL__c
+    - Approved__c
+shared_intake_layer:
+  Portal_Submission__c:
+    description: Universal intake and routing record for all portal submissions, including
+      community posts, help requests, stories, partner interest, and tool feedback.
+    key_fields:
+    - Submission_Type__c
+    - Primary_Vendor_Type__c
+    - Secondary_Role__c
+    - Organization_or_Self_Entry__c
+    - Contact_Name__c
+    - Contact_Email__c
+    - Okay_To_Contact__c
+    - Public_Display_Permission__c
+    - Anonymity_Preference__c
+    - Care_Stage_Applicable__c
+    - Care_Stage__c
+    - Tool_or_Workflow_Component__c
+    - Permissions_or_Licensing_Blocker__c
+    - What_Works_Well__c
+    - What_Is_Difficult__c
+    - Wishlist_or_What_Should_Change__c
+    - Request_Type__c
+    - Submission_Body__c
+    - Primary_EHR_Vendor__c
+    - Primary_EHR_Product__c
+    - Primary_EHR_Version__c
+    - Moderation_Status__c
+    - Routing_Queue__c
+    - Related_Implementation__c
+  Community_Thread__c:
+    description: Optional public discussion thread object if the full community forum
+      is enabled in release 1 or later.
+    key_fields:
+    - Primary_Vendor_Type__c
+    - Secondary_Role__c
+    - Care_Stage_Applicable__c
+    - Care_Stage__c
+    - Public_Display_Status__c
+  Community_Post__c:
+    description: Optional child post object for community threads; every post should
+      still create or update a Portal_Submission__c shadow record.
+    key_fields:
+    - Thread__c
+    - Portal_Submission__c
+    - Post_Body__c
+    - Moderation_Status__c
+    - Public_Display_Permission__c
+governance_layer:
+  Check_In__c:
+    description: Recurring milestone meeting / checkpoint for EHR implementations.
+    key_fields:
+    - Implementation__c
+    - Check_In_Date__c
+    - Overall_Health__c
+    - Summary__c
+    - Decision_Log__c
+    - Next_Cadence_Date__c
+  Blocker__c:
+    description: Blocker or dependency; may be created from EHR help requests.
+    key_fields:
+    - Implementation__c
+    - Stage_Instance__c
+    - Severity__c
+    - Blocker_Text__c
+    - Owner__c
+    - Status__c
+    - Target_Resolution__c
+  UAT_Result__c:
+    description: Acceptance test evidence and results.
+    key_fields:
+    - Implementation__c
+    - Stage_Instance__c
+    - Test_Id__c
+    - Status__c
+    - Evidence_Link__c
+automation:
+- Create the 8 stage cards and applicable SSC requirement records when a new SPiER_Implementation__c
+  record is created.
+- Route every Portal_Submission__c by submission type + primary vendor type + request
+  type + severity.
+- Require Care_Stage__c only when Care_Stage_Applicable__c = true.
+- Require Primary_EHR_Vendor__c for Provider Organization submissions and strongly
+  recommend it for most product/workflow submissions.
+- Shadow every approved or moderated community post into Portal_Submission__c even
+  if Community_Thread__c/Community_Post__c are enabled.
+- If an EHR help request is tied to an existing implementation, optionally create
+  or update a Blocker__c and/or Requirement_Status__c record.
+- Roll up provider, health IT, HIE, and partner records to the umbrella EHR dashboard
+  when mappings exist via direct fields or Ecosystem_Relationship__c.
+- Refresh stage completion, health, and measure-ready metrics daily or near-real time.
+- Keep event / conference records structured so they can be surfaced on the portal
+  without manual page edits.

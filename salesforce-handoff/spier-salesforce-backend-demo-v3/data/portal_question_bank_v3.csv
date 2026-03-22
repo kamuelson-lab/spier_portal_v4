@@ -1,0 +1,86 @@
+Submission Type,Vendor Type,Question Group,Question Label,Suggested API Name,Field Type,Required Logic,Routing / builder note
+All,All,Universal,Submission type,Submission_Type__c,Picklist,Required,Tool Feedback / Help Request / Community Post / Story Submission / Partner Inquiry / Training Request
+All,All,Universal,Vendor type,Primary_Vendor_Type__c,Picklist,Required,Final normalized vendor type list
+All,All,Universal,Your role,Secondary_Role__c,Picklist,Required,Product / Clinical / Engineering / Provider / Patient / Family / Peer / Research / Sponsor / Operations
+All,All,Universal,Organization or self-entry,Organization_or_Self_Entry__c,Text,Required unless contact lookup used,"Company, organization, or independent individual"
+All,All,Universal,Contact name,Contact_Name__c,Text,Optional but recommended,Best follow-up contact
+All,All,Universal,Email,Contact_Email__c,Email,Optional but recommended,Email for follow-up
+All,All,Universal,Okay to contact you?,Okay_To_Contact__c,Checkbox,Required,Consent to follow up
+Community / Story,All,Universal,Public display permission,Public_Display_Permission__c,Picklist,Required for community/story,Do not display / aggregate only / okay to display with review / anonymous quote only
+Community / Story,All,Universal,Anonymity preference,Anonymity_Preference__c,Picklist,Optional,Named / anonymous to public / anonymous to SPiER except email
+All,All,Universal,Do you want to map this to a care stage?,Care_Stage_Applicable__c,Checkbox,Required,Yes / No
+All,All,Universal,Care stage,Care_Stage__c,Picklist,Conditional when care-stage-applicable = Yes,Screen / Assess / Formulate / Plan / Transition / Follow-Up / Monitor / Report & Exchange
+All,All,Universal,Tool or workflow component,Tool_or_Workflow_Component__c,Text/Lookup,Optional but recommended,ASQ / C-SSRS / SAFE-T / safety plan / transition packet / registry / follow-up task
+All,All,Universal,Permissions or licensing blocker?,Permissions_or_Licensing_Blocker__c,Picklist,Optional,No / Yes / Not sure
+All,All,Universal,What works well?,What_Works_Well__c,Long Text,Optional,What is helping now
+All,All,Universal,What is difficult?,What_Is_Difficult__c,Long Text,Optional,What is hard / confusing / missing
+All,All,Universal,Wish list / what should change?,Wishlist_or_What_Should_Change__c,Long Text,Optional,Desired improvement
+All,All,Universal,Request type,Request_Type__c,Picklist,Conditional,Technical assistance / training / workflow redesign / build conversation / research / sponsorship / moderation help
+All,All,Universal,Submission body / details,Submission_Body__c,Long Text,Required,Main description
+All,All,Universal,Primary EHR vendor,Primary_EHR_Vendor__c,Lookup/Picklist,Conditional,Required for provider orgs and most product/workflow submissions
+All,All,Universal,Primary EHR product / edition,Primary_EHR_Product__c,Lookup/Text,Conditional,Keep separate from version
+All,All,Universal,Primary EHR version,Primary_EHR_Version__c,Text,Conditional,Keep exact version free-text for MVP
+Vendor-specific / conditional,EHR vendor,Vendor-specific,Primary product / edition,Primary_EHR_Product__c,Lookup/Text,Required,Needed for product-level rollups and product page routing.
+Vendor-specific / conditional,EHR vendor,Vendor-specific,Version handling,Primary_EHR_Version__c,Text,Recommended,User explicitly wants version captured whenever asking about an EHR.
+Vendor-specific / conditional,EHR vendor,Vendor-specific,Implementation channel,Implementation_Channel__c,Picklist,Required,Native / SMART app / CDS rules pack / hybrid affects build plan and evidence expectations.
+Vendor-specific / conditional,EHR vendor,Vendor-specific,Setting profile,Setting_Profile__c,Picklist,Required,"Ambulatory/primary care, BH/community, ED/inpatient transition drive tool and surface expectations."
+Vendor-specific / conditional,EHR vendor,Vendor-specific,Go-live target,Target_Go_Live__c,Date,Recommended,Needed for milestone governance and discovery call planning.
+Vendor-specific / conditional,EHR vendor,Vendor-specific,Named implementation owner,Implementation_Owner__c,Lookup(User/Contact),Required,Someone must own the stage cards and check-ins.
+Vendor-specific / conditional,EHR vendor,Vendor-specific,Milestone stage status,Status__c,Picklist,Required,Core governance model.
+Vendor-specific / conditional,EHR vendor,Vendor-specific,Evidence and UAT,Evidence_Artifact__c / UAT_Result__c,Related records,Required before stage completion,Conformance is part of productization.
+Vendor-specific / conditional,Health IT vendor (non-EHR),Vendor-specific,Primary pathway fit,Primary_Pathway_Fit__c,Picklist,Required,"Shows whether the vendor belongs to analytics, monitoring, workflow, data exchange, AI, etc."
+Vendor-specific / conditional,Health IT vendor (non-EHR),Vendor-specific,Supported functions / capabilities,Capabilities__c,Multi-select or junction,Required,Needed to map these vendors to SPiER service lines and portal filters.
+Vendor-specific / conditional,Health IT vendor (non-EHR),Vendor-specific,Data input/output summary,Data_IO_Summary__c,Long Text,Recommended,Important for bridge-to-EHR architecture conversations.
+Vendor-specific / conditional,Health IT vendor (non-EHR),Vendor-specific,Related EHR vendors/products,Primary_EHR_Vendor__c + Ecosystem_Relationship__c,Lookup/Junction,Recommended,Lets these records map back to EHR umbrella dashboards.
+Vendor-specific / conditional,Health IT vendor (non-EHR),Vendor-specific,Care stages supported,Supported_Care_Stages__c,Multi-select,Optional,"Useful for product fit, but should not be forced if not known."
+Vendor-specific / conditional,Health IT vendor (non-EHR),Vendor-specific,Integration method,Integration_Method__c,Picklist,Recommended,"API, FHIR, SMART, file exchange, human workflow, manual import, etc."
+Vendor-specific / conditional,Health IT vendor (non-EHR),Vendor-specific,Evaluation interest,Evaluation_Interest__c,Checkbox/Picklist,Optional,Many non-EHR vendors may engage via pilots or evaluation.
+Vendor-specific / conditional,Health IT vendor (non-EHR),Vendor-specific,Permissions / approval blocker,Permissions_Blocker__c,Picklist,Optional,Requested in portal notes for vendor-level questions.
+Vendor-specific / conditional,HIE / exchange partner,Vendor-specific,TEFCA status,TEFCA_Status__c,Picklist,Recommended,Current exchange maturity indicator.
+Vendor-specific / conditional,HIE / exchange partner,Vendor-specific,QHIN relationship,QHIN_Relationship__c,Text/Picklist,Recommended,Needed for national exchange pathway conversations.
+Vendor-specific / conditional,HIE / exchange partner,Vendor-specific,Exchange services,Exchange_Services__c,Multi-select,Required,"Query, ADT, Direct, FHIR API, consent management, portal/PHR, etc."
+Vendor-specific / conditional,HIE / exchange partner,Vendor-specific,Behavioral health focus,Behavioral_Health_Focus__c,Picklist,Recommended,Helps qualify SPiER fit.
+Vendor-specific / conditional,HIE / exchange partner,Vendor-specific,Consent governance notes,Consent_Governance_Notes__c,Long Text,Recommended,Important for Part 2 and transition routing.
+Vendor-specific / conditional,HIE / exchange partner,Vendor-specific,Participant metrics,Participant_Metrics__c,Numeric/Text,Optional,Useful for scale and public-facing partner profiling.
+Vendor-specific / conditional,HIE / exchange partner,Vendor-specific,Transition packet readiness,Transition_Packet_Readiness__c,Picklist,Recommended,Core SPiER transition/exchange fit indicator.
+Vendor-specific / conditional,HIE / exchange partner,Vendor-specific,Related EHR/provider partners,Ecosystem_Relationship__c,Junction,Recommended,Needed for rollups to EHR umbrella.
+Vendor-specific / conditional,Provider organization,Vendor-specific,Organization type,Organization_Type__c,Picklist,Required,"Health system, hospital, clinic, BH org, CCBHC, community provider, etc."
+Vendor-specific / conditional,Provider organization,Vendor-specific,Primary EHR vendor,Primary_EHR_Vendor__c,Lookup/Picklist,Required,User explicitly wants providers tied back to EHR.
+Vendor-specific / conditional,Provider organization,Vendor-specific,EHR product,Primary_EHR_Product__c,Lookup/Text,Required,Matches current product map.
+Vendor-specific / conditional,Provider organization,Vendor-specific,EHR version / release,Primary_EHR_Version__c,Text,Recommended,Keep text field for MVP.
+Vendor-specific / conditional,Provider organization,Vendor-specific,Service lines / settings,Settings_Served__c,Multi-select,Recommended,Needed for workflow gap context.
+Vendor-specific / conditional,Provider organization,Vendor-specific,Workflow gap summary,Workflow_Gap_Summary__c,Long Text,Optional,Captures where support is needed.
+Vendor-specific / conditional,Provider organization,Vendor-specific,Requested services,Requested_Service__c,Multi-select/Junction,Recommended,"Training, TA, workflow redesign, reporting, focus groups, build guidance."
+Vendor-specific / conditional,Provider organization,Vendor-specific,Evaluation / focus group interest,Evaluation_Interest__c,Picklist,Optional,Important for user feedback and study planning.
+Vendor-specific / conditional,Research & evaluation partner,Vendor-specific,Collaboration type,Collaboration_Type__c,Picklist,Required,"Research, evaluation, QI, methods support, dissemination."
+Vendor-specific / conditional,Research & evaluation partner,Vendor-specific,Research focus,Research_Focus__c,Long Text,Recommended,"Methods, populations, settings, measures."
+Vendor-specific / conditional,Research & evaluation partner,Vendor-specific,IRB / data-use needs,IRB_Data_Use_Needs__c,Long Text,Optional,Needed for operational feasibility.
+Vendor-specific / conditional,Research & evaluation partner,Vendor-specific,Study / evaluation deliverables,Deliverables__c,Long Text,Optional,Clarifies outputs and timelines.
+Vendor-specific / conditional,Research & evaluation partner,Vendor-specific,Related EHR or provider partners,Ecosystem_Relationship__c,Junction,Optional,Links evaluation to implementation sites.
+Vendor-specific / conditional,Funder / sponsor / supporter,Vendor-specific,Support type,Support_Type__c,Picklist,Required,"Grant, sponsorship, dissemination support, pilot support, in-kind support."
+Vendor-specific / conditional,Funder / sponsor / supporter,Vendor-specific,Funding / support status,Funding_Status__c,Picklist,Recommended,"Prospect, active, closed, one-time, recurring."
+Vendor-specific / conditional,Funder / sponsor / supporter,Vendor-specific,Reporting requirements,Reporting_Requirements__c,Long Text,Recommended,Needed for dashboard and artifact planning.
+Vendor-specific / conditional,Funder / sponsor / supporter,Vendor-specific,Communications permission,Communications_Permission__c,Picklist,Optional,Can we name the supporter publicly?
+Vendor-specific / conditional,Funder / sponsor / supporter,Vendor-specific,Linked initiative / pilot,Linked_Initiative__c,Text/Lookup,Optional,Connects support to implementation work.
+Vendor-specific / conditional,Community / advocacy / lived experience,Vendor-specific,Person vs organization,Person_or_Organization__c,Picklist,Required,"User explicitly noted this may be a person, not an org."
+Vendor-specific / conditional,Community / advocacy / lived experience,Vendor-specific,Perspective role,Perspective_Role__c,Picklist,Required,"Patient, family, caregiver, peer, advocate, former clinician, provider with lived experience, org representative."
+Vendor-specific / conditional,Community / advocacy / lived experience,Vendor-specific,Anonymity preference,Anonymity_Preference__c,Picklist,Recommended,Supports safe participation.
+Vendor-specific / conditional,Community / advocacy / lived experience,Vendor-specific,Share story permission,Story_Reuse_Permission__c,Picklist,Optional,Needed before using quotes/stories publicly.
+Vendor-specific / conditional,Community / advocacy / lived experience,Vendor-specific,Associated provider / EHR if known,Primary_EHR_Vendor__c / Related_Provider__c,Optional lookup/text,Optional,Should not be required for community contributors.
+Vendor-specific / conditional,Community / advocacy / lived experience,Vendor-specific,Care stage applicable,Care_Stage_Applicable__c,Checkbox,Required,Makes stage optional instead of forced.
+Vendor-specific / conditional,Community / advocacy / lived experience,Vendor-specific,What helped / what hurt / what should change,What_Works_Well__c etc.,Long Text,Optional,Core lived-experience value fields.
+Vendor-specific / conditional,Community / advocacy / lived experience,Vendor-specific,Public vs private routing,Public_Display_Permission__c,Picklist,Required for public community,Supports forum vs private follow-up behavior.
+Vendor-specific / conditional,Implementation / technical services partner,Vendor-specific,Service offering,Service_Offering__c,Multi-select,Required,"Interop, implementation, content build, training, PM, data mapping, reporting, etc."
+Vendor-specific / conditional,Implementation / technical services partner,Vendor-specific,Supported platforms,Supported_Platforms__c,Long Text/Multi-select,Recommended,Which EHRs/tech stacks they support.
+Vendor-specific / conditional,Implementation / technical services partner,Vendor-specific,Standards expertise,Standards_Expertise__c,Multi-select,Recommended,"FHIR, HL7 v2, US Core, SMART, terminology, analytics."
+Vendor-specific / conditional,Implementation / technical services partner,Vendor-specific,Deployment geography,Geography__c,Optional,Optional,Useful for matching implementations.
+Vendor-specific / conditional,Implementation / technical services partner,Vendor-specific,Related EHRs,Ecosystem_Relationship__c,Junction,Recommended,Allows rollup by umbrella EHR.
+Vendor-specific / conditional,Professional network / conference / association,Vendor-specific,Channel type,Channel_Type__c,Picklist,Required,"Association, conference, listserv, webinar partner, newsletter, member network."
+Vendor-specific / conditional,Professional network / conference / association,Vendor-specific,Audience,Audience__c,Text,Recommended,Who they reach.
+Vendor-specific / conditional,Professional network / conference / association,Vendor-specific,Event or dissemination dates,Event_Date__c,Date/Text,Optional,Calendar and campaign planning.
+Vendor-specific / conditional,Professional network / conference / association,Vendor-specific,SPiER presence type,SPIER_Presence_Type__c,Picklist,Optional,"Sponsor, exhibitor, speaker, webinar, publication, association partner."
+Vendor-specific / conditional,Professional network / conference / association,Vendor-specific,Lead capture plan,Lead_Capture_Plan__c,Long Text,Optional,How submissions from this channel enter Salesforce.
+Vendor-specific / conditional,Internal,Vendor-specific,Internal workstream,Internal_Workstream__c,Picklist,Required,"Ops, partnerships, content, research, evaluation, technical build, moderation."
+Vendor-specific / conditional,Internal,Vendor-specific,Responsibility,Responsibility__c,Text,Recommended,Clear ownership.
+Vendor-specific / conditional,Internal,Vendor-specific,Queue / routing responsibility,Queue_Owner_Role__c,Picklist,Optional,Who handles what kind of inbound items.
+Vendor-specific / conditional,Internal,Vendor-specific,Linked implementation or account,Related_Record__c,Lookup,Optional,Connects internal owner to EHR or partner.

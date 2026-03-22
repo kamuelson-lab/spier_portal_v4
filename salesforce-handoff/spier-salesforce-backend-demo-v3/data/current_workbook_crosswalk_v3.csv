@@ -1,0 +1,14 @@
+Current sheet / artifact,Action,What it becomes,Recommended Salesforce destination,Builder note
+EHR_Vendors_Tracker,Keep,Core EHR vendor tracker and milestone umbrella,Account (EHR Vendor) + SPiER_Implementation__c + Stage_Instance__c,Keep existing tracker logic; move milestone detail into custom objects.
+EHR_Product_Map v2,Keep,Product/edition helper map,EHR_Product_Map__c or controlled picklist helper,Preserve exact version as free-text field.
+By_Vendor_Wide v2,Keep as helper / may retire later,Dependent dropdown helper,Can become backend lookup/filter logic,Useful for intake form product selection.
+Healthcare Provider Org Tracker,Keep and simplify,Provider org account + primary EHR mapping + service requests,Account (Provider Organization) + Portal_Submission__c,Add requested services and workflow gap summary.
+HealthIT_NonEHR_Tracker,Keep and rename to Health IT vendor,Adjacent vendor account + capability profile,Account (Health IT Vendor) + Portal_Submission__c,Add related EHR linkage and optional stage tags.
+HIEs_Tracker,Keep,Exchange partner profile,Account (HIE / Exchange Partner),Add transition packet readiness and related EHR/provider relationships.
+Grant_Funder_Research_Tracker,Split logically,Two vendor types in one tracker today,Account record types: Research & Evaluation; Funder / Supporter,Can stay one upload sheet if record type field is added.
+Tech_Consultants_Tracker,Keep but rename,Implementation / technical services partner,Account (Implementation Partner),Align naming to final vendor type list.
+Advisory_Support_Tracker,Repurpose,This is not a vendor type; it is a service/request pattern,Requested_Service__c or Portal_Submission__c request type,Remove as standalone vendor type.
+Internal_Stakeholders_Tracker,Keep,Internal workstream / owner model,User/Internal object,Use for routing ownership.
+Conferences_Tracker,Keep but recast,Event/channel tracking not vendor type tracking,Event_or_Channel__c,Use for professional network / conference / association path.
+Meeting Routing Guide,Keep during transition,Current operating model for manual routing,Temporary SOP / import guide,Use until flows are live in Salesforce.
+SPiER_V4_Database_Template,"Use as reference, not final CRM model",Helpful for dimensions/facts and rollups,Reporting design reference,Reuse Dim_Vendor style fields and milestone/reporting logic; do not mirror every tab one-for-one.

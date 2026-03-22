@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feedback & Requests • SPiER</title>
+  <meta name="description" content="SPiER portal working draft version 4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header"><div class="nav-shell"><a href="index.html" class="brand" aria-label="SPiER home"><span>SP</span><span class="brand-i"><span class="brand-i-dot"></span>i</span><span>ER</span></a><button class="menu-toggle" aria-label="Open menu">Menu</button><nav class="nav-links"><a class="" href="index.html">Home</a><a class="" href="start-here.html">Start Here</a><a class="" href="find-your-ehr.html">Find Your EHR</a><a class="" href="workflows.html">Care Workflows</a><a class="" href="community.html">Community</a><a class="" href="partners.html">Partner with SPiER</a><a class="" href="faq.html">FAQ</a><a class="" href="contact.html">Contact</a></nav></div></header>
+  <main class="container">
+    
+<section class="hero compact">
+  <div class="kicker peach">Feedback & Requests</div>
+  <h1>Capture what happened in the workflow—and what should happen next.</h1>
+  <p class="lead">This is the intake layer that should eventually feed Salesforce records, contact lists, moderation queues, and routing workflows. The fields below are written to show how the portal can stay simple on the front end while still capturing useful detail on the back end.</p>
+</section>
+
+<section class="section two-col" id="tool-feedback">
+  <article class="card">
+    <div class="eyebrow">Tool, workflow, or community feedback</div>
+    <h2>What works, what does not, and what would make it easier?</h2>
+    <div class="form-grid">
+      <div><label class="small">Vendor type</label><select class="select"><option>EHR vendor</option><option>Health IT vendor (non-EHR)</option><option>HIE / exchange partner</option><option>Provider organization</option><option>Research & evaluation partner</option><option>Funder / sponsor / supporter</option><option>Community / advocacy / lived experience</option><option>Implementation / technical services partner</option><option>Professional network / conference / association</option></select></div>
+      <div><label class="small">Your role</label><select class="select"><option>Product</option><option>Clinical / implementation</option><option>Engineering / data</option><option>Interoperability / exchange</option><option>Executive / sponsor</option><option>Provider / care team</option><option>Patient / family / caregiver / peer</option><option>Research / evaluation</option><option>Operations / moderator</option></select></div>
+      <div><label class="small">Organization or self-entry</label><input class="input" placeholder="Organization, team, association, independent consultant, or self"></div>
+      <div><label class="small">Submission type</label><select class="select"><option>Tool feedback</option><option>Workflow feedback</option><option>Community post</option><option>Help request</option></select></div>
+      <div><label class="small">Primary EHR vendor</label><input class="input" placeholder="Required for provider orgs; optional when known for others"></div>
+      <div><label class="small">Primary EHR product</label><input class="input" placeholder="Product / edition"></div>
+      <div><label class="small">Primary EHR version</label><input class="input" placeholder="Version / release, if known"></div>
+      <div><label class="small">Map this to a care stage?</label><select class="select"><option>Yes</option><option>No</option></select></div>
+      <div><label class="small">Care stage (only if yes)</label><select class="select"><option>Screen</option><option>Assess</option><option>Formulate</option><option>Plan</option><option>Transition</option><option>Follow-Up</option><option>Monitor</option><option>Report / Exchange</option></select></div>
+      <div><label class="small">Tool or workflow component</label><input class="input" placeholder="ASQ, C-SSRS, safety plan, transition packet, registry, follow-up task, etc."></div>
+      <div><label class="small">Permissions or licensing blocker?</label><select class="select"><option>No</option><option>Yes</option><option>Not sure</option></select></div>
+      <div class="full"><label class="small">What works well?</label><textarea rows="4" placeholder="What is already helping?"></textarea></div>
+      <div class="full"><label class="small">What is difficult or frustrating?</label><textarea rows="5" placeholder="What is hard, confusing, missing, or too manual?"></textarea></div>
+      <div class="full"><label class="small">Wish list</label><textarea rows="4" placeholder="What would make this easier to use, easier to build, or easier to support?"></textarea></div>
+      <div><label class="small">Contact email</label><input class="input" placeholder="Email for follow-up"></div>
+      <div><label class="small">Okay to contact you?</label><select class="select"><option>Yes</option><option>No</option></select></div>
+      <div><label class="small">Public display permission</label><select class="select"><option>Do not display</option><option>Aggregate only</option><option>Okay to display with review</option><option>Anonymous quote only</option></select></div>
+      <div><label class="small">Moderation status</label><select class="select"><option>Pending review</option><option>Approved public</option><option>Redirect to private intake</option><option>Rejected / archived</option></select></div>
+    </div>
+    <div class="submit-row"><span class="small">Prototype only — forms are not wired up yet.</span><a class="btn primary" href="#">Submit mock entry</a></div>
+  </article>
+  <aside class="aside">
+    <h3 style="margin-top:0">Why these fields matter</h3>
+    <ul class="mini-list">
+      <li>Vendor type is the first routing key.</li>
+      <li>EHR + product + version makes provider and workflow feedback usable later.</li>
+      <li>Care stage is conditional instead of forced on every submission.</li>
+      <li>Permissions blockers make licensing, approval, and governance themes visible early.</li>
+      <li>Public display + moderation makes community posts safer.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="section two-col" id="help-request">
+  <article class="card soft-blue">
+    <div class="eyebrow">Request help, training, or implementation support</div>
+    <h2>Ask for technical assistance, training, workflow support, or a builder conversation</h2>
+    <div class="form-grid">
+      <div><label class="small">Vendor type</label><select class="select"><option>Provider organization</option><option>EHR vendor</option><option>Health IT vendor (non-EHR)</option><option>HIE / exchange partner</option><option>Implementation / technical services partner</option><option>Research & evaluation partner</option><option>Professional network / conference / association</option><option>Other</option></select></div>
+      <div><label class="small">Primary setting</label><input class="input" placeholder="ED, inpatient, outpatient BH, primary care, HIE, etc."></div>
+      <div><label class="small">Primary EHR vendor</label><input class="input" placeholder="Required for provider organizations"></div>
+      <div><label class="small">Primary EHR product</label><input class="input" placeholder="Product / edition"></div>
+      <div><label class="small">Primary EHR version</label><input class="input" placeholder="Version / release, if known"></div>
+      <div><label class="small">Request type</label><select class="select"><option>Technical assistance</option><option>Request a site training</option><option>Workflow redesign help</option><option>Build / implementation conversation</option><option>Community moderation / story support</option><option>Research / evaluation conversation</option></select></div>
+      <div><label class="small">Map this to a care stage?</label><select class="select"><option>Yes</option><option>No</option></select></div>
+      <div><label class="small">Care stage (only if yes)</label><select class="select"><option>Screen</option><option>Assess</option><option>Formulate</option><option>Plan</option><option>Transition</option><option>Follow-Up</option><option>Monitor</option><option>Report / Exchange</option></select></div>
+      <div class="full"><label class="small">Describe the request</label><textarea rows="6" placeholder="What are you trying to do and where are you stuck?"></textarea></div>
+    </div>
+  </article>
+  <aside class="aside">
+    <h3 style="margin-top:0">Recommended Salesforce routing fields</h3>
+    <div class="tag-row" style="margin-top:14px">
+      <span class="tag blue">Vendor type</span>
+      <span class="tag blue">Role</span>
+      <span class="tag blue">EHR</span>
+      <span class="tag blue">Product</span>
+      <span class="tag blue">Version</span>
+      <span class="tag blue">Care stage applicable?</span>
+      <span class="tag blue">Care stage</span>
+      <span class="tag blue">Request type</span>
+      <span class="tag blue">Queue</span>
+    </div>
+    <div class="form-note" style="margin-top:18px">This is the key operational recommendation: simplify what the visitor sees, but do not lose the fields that make routing, segmentation, and later reporting possible.</div>
+  </aside>
+</section>
+
+<section class="section two-col" id="story-share">
+  <article class="card soft-green">
+    <div class="eyebrow">Community / advocacy / lived experience</div>
+    <h2>Tell SPiER what the system felt like.</h2>
+    <div class="form-grid">
+      <div><label class="small">I am sharing as a…</label><select class="select"><option>Patient</option><option>Family member</option><option>Caregiver</option><option>Peer / advocate</option><option>Community organization</option><option>Provider with lived experience perspective</option></select></div>
+      <div><label class="small">Do you want to map this to a care stage?</label><select class="select"><option>No</option><option>Yes</option><option>Not sure</option></select></div>
+      <div><label class="small">Care stage (only if it fits)</label><select class="select"><option>Screen</option><option>Assess</option><option>Formulate</option><option>Plan</option><option>Transition</option><option>Follow-Up</option><option>Monitor</option><option>Report / Exchange</option></select></div>
+      <div><label class="small">EHR / provider involved, if known</label><input class="input" placeholder="Optional"></div>
+      <div class="full"><label class="small">What felt supportive?</label><textarea rows="4" placeholder="What helped?"></textarea></div>
+      <div class="full"><label class="small">What felt confusing, frustrating, or unsafe?</label><textarea rows="5" placeholder="Describe the experience in plain language."></textarea></div>
+      <div class="full"><label class="small">What should have been visible to the clinician, team, or system?</label><textarea rows="4" placeholder="What should the system have helped with?"></textarea></div>
+      <div><label class="small">Email</label><input class="input" placeholder="Optional contact for follow-up"></div>
+      <div><label class="small">Okay to contact you about an interview or focus group?</label><select class="select"><option>Yes</option><option>No</option></select></div>
+      <div><label class="small">Public display permission</label><select class="select"><option>Do not display</option><option>Aggregate only</option><option>Okay to display with review</option><option>Anonymous quote only</option></select></div>
+      <div><label class="small">Anonymity preference</label><select class="select"><option>Named</option><option>Anonymous to public</option><option>Anonymous to SPiER except email</option></select></div>
+    </div>
+    <div class="form-note">Use this lane for patient, family, caregiver, peer, advocate, community, and provider experience. Raw submissions should stay private unless explicit permission is granted for reuse.</div>
+  </article>
+  <aside class="aside">
+    <h3 style="margin-top:0">How this connects to community and evaluation</h3>
+    <p class="small">This intake can identify who wants to share more through interviews, focus groups, story collection, or future evaluation activities. It can also feed moderated community themes without forcing people to post publicly.</p>
+    <p style="margin-top:14px"><a class="btn ghost" href="resources/spier-focus-group-guide.docx">Download focus group guide</a></p>
+  </aside>
+</section>
+
+<section class="section two-col" id="partner-interest">
+  <article class="card soft-peach">
+    <div class="eyebrow">Partner, research, support, or dissemination interest</div>
+    <h2>Raise your hand for collaboration</h2>
+    <div class="form-grid">
+      <div><label class="small">Partner type</label><select class="select"><option>EHR vendor</option><option>Health IT vendor (non-EHR)</option><option>HIE / exchange partner</option><option>Provider organization</option><option>Research & evaluation partner</option><option>Funder / sponsor / supporter</option><option>Community / advocacy / lived experience</option><option>Implementation / technical services partner</option><option>Professional network / conference / association</option></select></div>
+      <div><label class="small">Settings served</label><input class="input" placeholder="Outpatient BH, ED, HIE, primary care, conferences, etc."></div>
+      <div><label class="small">Geography</label><input class="input" placeholder="State, region, country"></div>
+      <div><label class="small">Related EHR / provider ecosystem, if known</label><input class="input" placeholder="Optional"></div>
+      <div><label class="small">Public display permission</label><select class="select"><option>Do not display yet</option><option>Okay to show name and logo</option><option>Aggregate only</option></select></div>
+      <div><label class="small">Interest type</label><select class="select"><option>Partnership</option><option>Training</option><option>Research collaboration</option><option>Speaking / conference</option><option>Sponsorship / support</option><option>Community / story collaboration</option></select></div>
+      <div><label class="small">Contact email</label><input class="input" placeholder="Best email"></div>
+      <div class="full"><label class="small">Tell us what you are interested in</label><textarea rows="5" placeholder="Why are you reaching out and what would be most helpful?"></textarea></div>
+    </div>
+  </article>
+  <aside class="aside">
+    <h3 style="margin-top:0">Public channel after form submission</h3>
+    <p class="small">Once someone raises their hand, they should have somewhere public to keep following the work. That is why the portal keeps community, events, and LinkedIn visible instead of burying them.</p>
+    <p style="margin-top:14px"><a class="btn ghost" href="https://www.linkedin.com/showcase/spier-suicideprevention/">Follow SPiER on LinkedIn</a></p>
+  </aside>
+</section>
+
+    <section class="footer"><strong>Prototype note:</strong> This V4 draft is still a static GitHub Pages prototype. Forms are illustrative and meant to show routing, required fields, community moderation rules, and page structure before Salesforce build-out.<div class="footer-links"><a href="training.html">Resources & Events</a><a href="share-your-experience.html">Share Feedback</a><a href="salesforce-builder-handoff.html">Salesforce Handoff</a><a href="https://www.linkedin.com/showcase/spier-suicideprevention/">SPiER on LinkedIn</a></div><div class="small" style="margin-top:10px">© <span id="year"></span> SPiER working draft</div></section>
+  </main>
+  <div class="prototype-badge">Prototype v4</div>
+  <script src="assets/script.js"></script>
+</body>
+</html>

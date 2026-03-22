@@ -1,0 +1,49 @@
+Requirement ID,Stage,Data element,Definition,Data type,Primary FHIR resource,Required,Implementation notes
+SSC-001,Screen,Screening instrument identifier,Name of screening instrument used at the encounter,string,Questionnaire / QuestionnaireResponse,Y,Preserve form provenance and exact version; use 02A_Tool_Library as the authoritative tool inventory rather than overloading Allowed_Values.
+SSC-002,Screen,Screening instrument version,Version/date stamp of the administered form,string,Questionnaire.version / QuestionnaireResponse.questionnaire,Y,Required for auditability and form fidelity
+SSC-003,Screen,Screening administration date/time,Date and time the screening was completed,dateTime,QuestionnaireResponse.authored,Y,Used for measure timing and trigger logic
+SSC-004,Screen,Screening setting,Setting or encounter context for the screening,coded,Encounter / QuestionnaireResponse.encounter,Y,Use encounter type plus care setting display
+SSC-005,Screen,Screen positive status,Whether the screening result requires suicide assessment,coded,Observation,Y,Persist until addressed or resolved
+SSC-006,Screen,Acute positive status,Whether the screening indicates imminent/acute concern,coded,Observation,Y,Used for urgent routing
+SSC-007,Screen,PHQ-9 item 9 response,Discrete response to PHQ-9 suicide item when used,coded,Observation,C,Trigger signal only; not a complete suicide assessment
+SSC-008,Assess,Assessment instrument identifier,Name of suicide assessment tool used,string,Questionnaire / QuestionnaireResponse,Y,"Assessment tool options are maintained in 02A_Tool_Library; this field should hold the instrument actually used. When CAMS is selected, preserve First, Interim, and Outcome/Disposition session fidelity."
+SSC-009,Assess,Assessment instrument version,Version/date stamp of the assessment instrument,string,Questionnaire.version / QuestionnaireResponse.questionnaire,Y,Required for repeatability and validation
+SSC-010,Assess,Suicidal ideation present,Whether suicidal ideation is present on assessment,coded,Observation,Y,Must support null flavors or not-assessed reason
+SSC-011,Assess,Ideation recency/timeframe,Timeframe associated with ideation finding,coded,Observation,Y,Needed for risk stratification and trend review
+SSC-012,Assess,Suicide plan present,Whether a suicide plan is present,coded,Observation,Y,Required after positive screen
+SSC-013,Assess,Intent present,Whether suicidal intent is present,coded,Observation,Y,Required after positive screen
+SSC-014,Assess,Suicidal behavior history,History of attempt/interrupted attempt/aborted attempt/preparatory behavior,coded,Observation,Y,Store the current classification and date if known
+SSC-015,Assess,Most recent attempt date or recency,Most recent suicide attempt date or recency bucket,date or coded,Observation,C,Important for escalation and follow-up
+SSC-016,Assess,Self-harm history,History of self-injury/self-harm not classified as attempt,coded,Observation,C,Use when the site differentiates self-harm from suicide attempts
+SSC-017,Assess,Access to means,Whether the patient currently has access to identified means,coded,Observation,Y,Feeds plan and transition stages
+SSC-018,Assess,Risk factors summary,Structured or narrative risk factors captured during assessment,string / repeating coded,Observation and/or DocumentReference,Y,At minimum capture a structured presence indicator and narrative detail
+SSC-019,Assess,Protective factors summary,Structured or narrative protective factors captured during assessment,string / repeating coded,Observation and/or DocumentReference,Y,At minimum capture a structured presence indicator and narrative detail
+SSC-020,Formulate,Current suicide risk level,Current cross-encounter risk state used for workflow,coded,Observation,Y,"Required for banner visibility, registry membership, and routing. When CAMS is selected, keep the patient-rated SSF overall risk score as a supporting assessment Observation and maintain SSC-020 as the shared workflow state."
+SSC-021,Formulate,Risk formulation rationale,Clinician rationale supporting the assigned risk level,string,DocumentReference / note / Observation.note,Y,"Concise narrative, not score-only. When CAMS is selected, the identified suicidal drivers and treatment focus should support this rationale."
+SSC-022,Formulate,Disposition,Immediate clinical disposition after assessment,coded,Encounter / ServiceRequest / Appointment,Y,Must be visible in transition workflows
+SSC-023,Formulate,Override flag,Whether the clinician overrode the default workflow state,boolean,Observation or AuditEvent/local,C,Use when automated tiering or prompts are configurable
+SSC-024,Formulate,Override rationale,Required reason when an override is used,string,DocumentReference / note / local audit object,C,Mandatory when override flag is true
+SSC-025,Plan,Safety plan status,Status of the collaborative safety plan,coded,CarePlan,Y,"Required for every active suicide safer care episode; when CAMS is selected, the Stabilization Support Plan should map to the same plan state and patient copy expectations."
+SSC-026,Plan,Safety plan version,Version/date stamp of the active plan,string,CarePlan / DocumentReference,Y,Track updates over time
+SSC-027,Plan,Patient copy provided,Whether a patient-facing copy of the plan was delivered,coded,DocumentReference / CarePlan.note,Y,Needed for discharge quality review. Patient-facing plan delivery may be satisfied by a rendered Safety Plan Core copy or CAMS Stabilization Support Plan copy.
+SSC-028,Plan,Warning signs,Structured capture of personal warning signs,repeating string,QuestionnaireResponse / CarePlan.activity,C,Used for patient-facing plan rendering
+SSC-029,Plan,Internal coping strategies,Structured coping strategies included in plan,repeating string,QuestionnaireResponse / CarePlan.activity,C,Used for patient-facing plan rendering
+SSC-030,Plan,Supportive contacts,People and places identified for distraction or support,repeating string,QuestionnaireResponse / CarePlan.activity,C,May be role-based or patient-visible
+SSC-031,Plan,Professional contacts and crisis resources,"Professional contacts, crisis lines, and urgent resources in the active plan",repeating string,QuestionnaireResponse / CarePlan.activity / DocumentReference,Y,Include 988 and local resources as appropriate
+SSC-032,Plan,Means safety counseling status,Whether counseling on lethal means access occurred,coded,Observation / CarePlan.activity,Y,Track separately from access-to-means finding
+SSC-033,Plan,Means safety action status,Status of concrete means-restriction actions,coded,CarePlan.activity / Observation,Y,Used in transition packet and outreach review
+SSC-034,Transition,Receiving provider or organization,"The next accountable provider, clinic, or organization",string,ServiceRequest / CareTeam / Organization reference,Y,Required for closed-loop transition
+SSC-035,Transition,Follow-up appointment date/time,Scheduled date and time for next follow-up visit,dateTime,Appointment,Y,"Record actual schedule, not just intended timeframe"
+SSC-036,Transition,Transition packet sent date/time,Date/time the packet or bundle was transmitted,dateTime,Task / DocumentReference / Bundle metadata,Y,Used for timeliness monitoring
+SSC-037,Transition,Transition packet receipt status,Whether the receiving party acknowledged or received the packet,coded,Task / Communication / MessageHeader status,C,Recommended for closed-loop handoffs
+SSC-038,Transition,Consent/share status,Consent or sharing restriction status governing exchange,coded,Consent,Y,Consent is first-class in behavioral health exchange
+SSC-039,Follow-up,24–48 hour outreach task due,Due date/time for first follow-up outreach,dateTime,Task.restriction/Task.authoredOn + business rule,Y,Use the existing follow-up task model for core caring contacts or optional protocolized follow-up such as ED-SAFE / CLASP-ED.
+SSC-040,Follow-up,24–48 hour outreach outcome,Outcome of first follow-up outreach attempt,coded,Task.status / Task.output,Y,Use discrete outcome values for registry management
+SSC-041,Follow-up,Weekly contact status,Status of ongoing contact sequence during active follow-up window,coded,Task,Y,Minimum weekly cadence recommended until first outpatient visit or local protocol complete
+SSC-042,Follow-up,Next appointment status,Status of the scheduled follow-up appointment,coded,Appointment.status,Y,Critical for 7-day and 30-day follow-up reporting
+SSC-043,Monitor,Registry membership status,Whether the patient/episode is currently in the active suicide safer care registry,coded,Group / List / local registry,Y,"Create one active episode per open pathway instance. When CAMS is selected, episode status should remain queryable across First, Interim, and Outcome/Disposition sessions."
+SSC-044,Monitor,Active cohort reason,Reason the episode is in the active cohort,coded,Group / local registry,Y,Supports dashboards and work queues
+SSC-045,Monitor,Escalation status,Current escalation state for missed or failed workflow steps,coded,Task / Flag / local queue,Y,Used for daily operational review
+SSC-046,Report and exchange,Assessment complete for measure reporting,Indicator that a suicide risk assessment was completed in the qualifying encounter,boolean,MeasureReport input / analytics view,Y,"Derived measure field. When CAMS is selected without a preceding brief screen, use the completed CAMS therapeutic assessment as the qualifying assessment event according to local policy."
+SSC-047,Report and exchange,Follow-up within 7 days,Indicator that qualifying follow-up occurred within 7 days,boolean,MeasureReport input / analytics view,Y,"Use appointment or qualifying visit completion, not scheduling intent"
+SSC-048,Report and exchange,Follow-up within 30 days,Indicator that qualifying follow-up occurred within 30 days,boolean,MeasureReport input / analytics view,Y,Track at episode level

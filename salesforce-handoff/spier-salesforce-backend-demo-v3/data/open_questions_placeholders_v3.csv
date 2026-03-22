@@ -1,0 +1,14 @@
+Status,Open question,Owner,Priority,Why it matters
+[INSERT],"Will Salesforce use Person Accounts for lived-experience individuals, or Contact + Portal_Submission only?",Architect,Critical,Impacts community/lived-experience data model.
+[INSERT],What is the official moderation policy for public community/forum posts?,SPiER,Critical,Needed before forum release.
+[INSERT],"Are anonymous public posts allowed, or only anonymous quotes after review?",SPiER,Critical,Privacy and publishing decision.
+[INSERT],What queues/users own each vendor-type lane?,SPiER + Architect,Critical,Needed for flows and assignment.
+[INSERT],"Should Community_Thread__c / Community_Post__c be in release 1, or should MVP use moderated Portal_Submission__c only?",Architect + SPiER,Critical,Determines forum scope.
+[INSERT],What are the official requested services SPiER wants to expose publicly at launch?,SPiER,High,Drives request type picklists and partner pages.
+[INSERT],Which vendor types are public-facing in Partner with SPiER vs backend-only?,SPiER,High,Internal is backend-only by default.
+[INSERT],Which EHR fields should be searchable/filterable publicly vs internal only?,SPiER,High,Protects partner relationships and avoids accidental scorecards.
+[INSERT],"Which fields can be shown publicly on EHR pages (logos, resources, webinars, partner status, product details)?",SPiER,High,Needed for Experience Cloud content rules.
+[INSERT],How will duplicates be matched across current spreadsheet uploads and portal submissions?,Architect,High,Required for migration and ongoing imports.
+[INSERT],Should requested services be a multiselect picklist for MVP or a junction object from day 1?,Architect,Medium,Tradeoff between speed and reporting flexibility.
+[INSERT],What naming convention should custom objects and fields follow?,Architect,Medium,Governance / technical debt decision.
+[INSERT],Which community/lived-experience fields require explicit legal/privacy review?,SPiER,Medium,Important for story reuse and public display.

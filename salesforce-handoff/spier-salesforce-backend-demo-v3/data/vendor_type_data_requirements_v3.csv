@@ -1,0 +1,65 @@
+Vendor Type,Field Label,Suggested API Name,Type,Required Logic,Why it matters
+EHR vendor,Primary product / edition,Primary_EHR_Product__c,Lookup/Text,Required,Needed for product-level rollups and product page routing.
+EHR vendor,Version handling,Primary_EHR_Version__c,Text,Recommended,User explicitly wants version captured whenever asking about an EHR.
+EHR vendor,Implementation channel,Implementation_Channel__c,Picklist,Required,Native / SMART app / CDS rules pack / hybrid affects build plan and evidence expectations.
+EHR vendor,Setting profile,Setting_Profile__c,Picklist,Required,"Ambulatory/primary care, BH/community, ED/inpatient transition drive tool and surface expectations."
+EHR vendor,Go-live target,Target_Go_Live__c,Date,Recommended,Needed for milestone governance and discovery call planning.
+EHR vendor,Named implementation owner,Implementation_Owner__c,Lookup(User/Contact),Required,Someone must own the stage cards and check-ins.
+EHR vendor,Milestone stage status,Status__c,Picklist,Required,Core governance model.
+EHR vendor,Evidence and UAT,Evidence_Artifact__c / UAT_Result__c,Related records,Required before stage completion,Conformance is part of productization.
+Health IT vendor (non-EHR),Primary pathway fit,Primary_Pathway_Fit__c,Picklist,Required,"Shows whether the vendor belongs to analytics, monitoring, workflow, data exchange, AI, etc."
+Health IT vendor (non-EHR),Supported functions / capabilities,Capabilities__c,Multi-select or junction,Required,Needed to map these vendors to SPiER service lines and portal filters.
+Health IT vendor (non-EHR),Data input/output summary,Data_IO_Summary__c,Long Text,Recommended,Important for bridge-to-EHR architecture conversations.
+Health IT vendor (non-EHR),Related EHR vendors/products,Primary_EHR_Vendor__c + Ecosystem_Relationship__c,Lookup/Junction,Recommended,Lets these records map back to EHR umbrella dashboards.
+Health IT vendor (non-EHR),Care stages supported,Supported_Care_Stages__c,Multi-select,Optional,"Useful for product fit, but should not be forced if not known."
+Health IT vendor (non-EHR),Integration method,Integration_Method__c,Picklist,Recommended,"API, FHIR, SMART, file exchange, human workflow, manual import, etc."
+Health IT vendor (non-EHR),Evaluation interest,Evaluation_Interest__c,Checkbox/Picklist,Optional,Many non-EHR vendors may engage via pilots or evaluation.
+Health IT vendor (non-EHR),Permissions / approval blocker,Permissions_Blocker__c,Picklist,Optional,Requested in portal notes for vendor-level questions.
+HIE / exchange partner,TEFCA status,TEFCA_Status__c,Picklist,Recommended,Current exchange maturity indicator.
+HIE / exchange partner,QHIN relationship,QHIN_Relationship__c,Text/Picklist,Recommended,Needed for national exchange pathway conversations.
+HIE / exchange partner,Exchange services,Exchange_Services__c,Multi-select,Required,"Query, ADT, Direct, FHIR API, consent management, portal/PHR, etc."
+HIE / exchange partner,Behavioral health focus,Behavioral_Health_Focus__c,Picklist,Recommended,Helps qualify SPiER fit.
+HIE / exchange partner,Consent governance notes,Consent_Governance_Notes__c,Long Text,Recommended,Important for Part 2 and transition routing.
+HIE / exchange partner,Participant metrics,Participant_Metrics__c,Numeric/Text,Optional,Useful for scale and public-facing partner profiling.
+HIE / exchange partner,Transition packet readiness,Transition_Packet_Readiness__c,Picklist,Recommended,Core SPiER transition/exchange fit indicator.
+HIE / exchange partner,Related EHR/provider partners,Ecosystem_Relationship__c,Junction,Recommended,Needed for rollups to EHR umbrella.
+Provider organization,Organization type,Organization_Type__c,Picklist,Required,"Health system, hospital, clinic, BH org, CCBHC, community provider, etc."
+Provider organization,Primary EHR vendor,Primary_EHR_Vendor__c,Lookup/Picklist,Required,User explicitly wants providers tied back to EHR.
+Provider organization,EHR product,Primary_EHR_Product__c,Lookup/Text,Required,Matches current product map.
+Provider organization,EHR version / release,Primary_EHR_Version__c,Text,Recommended,Keep text field for MVP.
+Provider organization,Service lines / settings,Settings_Served__c,Multi-select,Recommended,Needed for workflow gap context.
+Provider organization,Workflow gap summary,Workflow_Gap_Summary__c,Long Text,Optional,Captures where support is needed.
+Provider organization,Requested services,Requested_Service__c,Multi-select/Junction,Recommended,"Training, TA, workflow redesign, reporting, focus groups, build guidance."
+Provider organization,Evaluation / focus group interest,Evaluation_Interest__c,Picklist,Optional,Important for user feedback and study planning.
+Research & evaluation partner,Collaboration type,Collaboration_Type__c,Picklist,Required,"Research, evaluation, QI, methods support, dissemination."
+Research & evaluation partner,Research focus,Research_Focus__c,Long Text,Recommended,"Methods, populations, settings, measures."
+Research & evaluation partner,IRB / data-use needs,IRB_Data_Use_Needs__c,Long Text,Optional,Needed for operational feasibility.
+Research & evaluation partner,Study / evaluation deliverables,Deliverables__c,Long Text,Optional,Clarifies outputs and timelines.
+Research & evaluation partner,Related EHR or provider partners,Ecosystem_Relationship__c,Junction,Optional,Links evaluation to implementation sites.
+Funder / sponsor / supporter,Support type,Support_Type__c,Picklist,Required,"Grant, sponsorship, dissemination support, pilot support, in-kind support."
+Funder / sponsor / supporter,Funding / support status,Funding_Status__c,Picklist,Recommended,"Prospect, active, closed, one-time, recurring."
+Funder / sponsor / supporter,Reporting requirements,Reporting_Requirements__c,Long Text,Recommended,Needed for dashboard and artifact planning.
+Funder / sponsor / supporter,Communications permission,Communications_Permission__c,Picklist,Optional,Can we name the supporter publicly?
+Funder / sponsor / supporter,Linked initiative / pilot,Linked_Initiative__c,Text/Lookup,Optional,Connects support to implementation work.
+Community / advocacy / lived experience,Person vs organization,Person_or_Organization__c,Picklist,Required,"User explicitly noted this may be a person, not an org."
+Community / advocacy / lived experience,Perspective role,Perspective_Role__c,Picklist,Required,"Patient, family, caregiver, peer, advocate, former clinician, provider with lived experience, org representative."
+Community / advocacy / lived experience,Anonymity preference,Anonymity_Preference__c,Picklist,Recommended,Supports safe participation.
+Community / advocacy / lived experience,Share story permission,Story_Reuse_Permission__c,Picklist,Optional,Needed before using quotes/stories publicly.
+Community / advocacy / lived experience,Associated provider / EHR if known,Primary_EHR_Vendor__c / Related_Provider__c,Optional lookup/text,Optional,Should not be required for community contributors.
+Community / advocacy / lived experience,Care stage applicable,Care_Stage_Applicable__c,Checkbox,Required,Makes stage optional instead of forced.
+Community / advocacy / lived experience,What helped / what hurt / what should change,What_Works_Well__c etc.,Long Text,Optional,Core lived-experience value fields.
+Community / advocacy / lived experience,Public vs private routing,Public_Display_Permission__c,Picklist,Required for public community,Supports forum vs private follow-up behavior.
+Implementation / technical services partner,Service offering,Service_Offering__c,Multi-select,Required,"Interop, implementation, content build, training, PM, data mapping, reporting, etc."
+Implementation / technical services partner,Supported platforms,Supported_Platforms__c,Long Text/Multi-select,Recommended,Which EHRs/tech stacks they support.
+Implementation / technical services partner,Standards expertise,Standards_Expertise__c,Multi-select,Recommended,"FHIR, HL7 v2, US Core, SMART, terminology, analytics."
+Implementation / technical services partner,Deployment geography,Geography__c,Optional,Optional,Useful for matching implementations.
+Implementation / technical services partner,Related EHRs,Ecosystem_Relationship__c,Junction,Recommended,Allows rollup by umbrella EHR.
+Professional network / conference / association,Channel type,Channel_Type__c,Picklist,Required,"Association, conference, listserv, webinar partner, newsletter, member network."
+Professional network / conference / association,Audience,Audience__c,Text,Recommended,Who they reach.
+Professional network / conference / association,Event or dissemination dates,Event_Date__c,Date/Text,Optional,Calendar and campaign planning.
+Professional network / conference / association,SPiER presence type,SPIER_Presence_Type__c,Picklist,Optional,"Sponsor, exhibitor, speaker, webinar, publication, association partner."
+Professional network / conference / association,Lead capture plan,Lead_Capture_Plan__c,Long Text,Optional,How submissions from this channel enter Salesforce.
+Internal,Internal workstream,Internal_Workstream__c,Picklist,Required,"Ops, partnerships, content, research, evaluation, technical build, moderation."
+Internal,Responsibility,Responsibility__c,Text,Recommended,Clear ownership.
+Internal,Queue / routing responsibility,Queue_Owner_Role__c,Picklist,Optional,Who handles what kind of inbound items.
+Internal,Linked implementation or account,Related_Record__c,Lookup,Optional,Connects internal owner to EHR or partner.

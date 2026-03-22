@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find Your EHR • SPiER</title>
+  <meta name="description" content="SPiER portal working draft version 4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  
+</head>
+<body>
+  <header class="site-header"><div class="nav-shell"><a href="index.html" class="brand" aria-label="SPiER home"><span>SP</span><span class="brand-i"><span class="brand-i-dot"></span>i</span><span>ER</span></a><button class="menu-toggle" aria-label="Open menu">Menu</button><nav class="nav-links"><a class="" href="index.html">Home</a><a class="" href="start-here.html">Start Here</a><a class="active" href="find-your-ehr.html">Find Your EHR</a><a class="" href="workflows.html">Care Workflows</a><a class="" href="community.html">Community</a><a class="" href="partners.html">Partner with SPiER</a><a class="" href="faq.html">FAQ</a><a class="" href="contact.html">Contact</a></nav></div></header>
+  <main class="container">
+    
+<section class="hero compact">
+  <div class="kicker">Find your EHR</div>
+  <h1>Start with the product you actually use.</h1>
+  <p class="lead">Public EHR pages should help people orient quickly without turning the site into a scorecard. Start with the product, see the care settings it serves, find relevant resources, and route questions or feedback the right way.</p>
+</section>
+
+<section class="section">
+  <div class="callout">
+    <div class="eyebrow">Important design choice</div>
+    <h2 style="margin-top:0">These public pages are working profiles, not public capability scorecards.</h2>
+    <p class="small">Use the page to summarize relevant resources, care-stage focus areas, and safe next actions. Detailed implementation pain points belong in structured feedback, training requests, or community conversations with enough context to be useful and fair.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="search-wrap">
+    <input id="ehrSearch" class="input" placeholder="Search by product, setting, or stage">
+    <select id="ehrFilter" class="select">
+      <option value="all">All settings</option>
+      <option value="behavioral health">Behavioral health</option>
+      <option value="primary care">Primary care</option>
+      <option value="hospital">Hospital / ED</option>
+      <option value="outpatient">Outpatient / ambulatory</option>
+      <option value="community">Community / care coordination</option>
+    </select>
+  </div>
+</section>
+
+<section class="section">
+  <div class="grid cards-3">
+    
+<article class="card ehr-card" data-ehr-card data-settings="behavioral health outpatient">
+  <h3>BestNotes <span class="status feedback">Field feedback needed</span></h3>
+  <p>A profile page for organizations that want to map screening, formulation, safety planning, and monitoring workflows without turning the public site into a scorecard.</p>
+  <div class="tag-row">
+    <span class="tag green">Behavioral health • outpatient</span>
+    <span class="tag blue">Screen • Formulate • Monitor</span>
+  </div>
+  <div class="actions">
+    <a class="btn secondary" href="ehr-bestnotes.html">View profile</a>
+    <a class="btn ghost" href="share-your-experience.html#tool-feedback">Share feedback</a>
+  </div>
+</article>
+
+<article class="card ehr-card" data-ehr-card data-settings="behavioral health outpatient ambulatory">
+  <h3>Carepatron <span class="status mapping">Initial mapping</span></h3>
+  <p>A page for bringing workflow guidance, downloadable materials, questions from the field, and product-specific feedback into one public-safe destination.</p>
+  <div class="tag-row">
+    <span class="tag green">Behavioral health • outpatient • ambulatory</span>
+    <span class="tag blue">Screen • Assess • Plan</span>
+  </div>
+  <div class="actions">
+    <a class="btn secondary" href="ehr-carepatron.html">View profile</a>
+    <a class="btn ghost" href="share-your-experience.html#tool-feedback">Share feedback</a>
+  </div>
+</article>
+
+<article class="card ehr-card" data-ehr-card data-settings="behavioral health outpatient portal">
+  <h3>CarePaths <span class="status mapping">Initial mapping</span></h3>
+  <p>A page for organizations using or evaluating this product who want to connect suicide-safer care resources to provider workflow and patient-facing experiences.</p>
+  <div class="tag-row">
+    <span class="tag green">Behavioral health • outpatient • portal-facing</span>
+    <span class="tag blue">Screen • Assess • Plan</span>
+  </div>
+  <div class="actions">
+    <a class="btn secondary" href="ehr-carepaths.html">View profile</a>
+    <a class="btn ghost" href="share-your-experience.html#tool-feedback">Share feedback</a>
+  </div>
+</article>
+
+<article class="card ehr-card" data-ehr-card data-settings="primary care ambulatory hospital">
+  <h3>athenahealth <span class="status feedback">Needs field examples</span></h3>
+  <p>A profile for teams that want to connect screening, referral, transition, and follow-up workflows to the product they already use.</p>
+  <div class="tag-row">
+    <span class="tag green">Primary care • ambulatory • cross-setting</span>
+    <span class="tag blue">Screen • Transition • Follow-Up</span>
+  </div>
+  <div class="actions">
+    <a class="btn secondary" href="ehr-athenahealth.html">View profile</a>
+    <a class="btn ghost" href="share-your-experience.html#tool-feedback">Share feedback</a>
+  </div>
+</article>
+
+<article class="card ehr-card" data-ehr-card data-settings="hospital ed inpatient ambulatory">
+  <h3>Epic <span class="status feedback">Needs field examples</span></h3>
+  <p>A working profile for large-system teams that need care-stage guidance, transition resources, and a safe place to organize what should happen next.</p>
+  <div class="tag-row">
+    <span class="tag green">Hospital • ED • inpatient • ambulatory</span>
+    <span class="tag blue">Assess • Transition • Monitor</span>
+  </div>
+  <div class="actions">
+    <a class="btn secondary" href="ehr-epic.html">View profile</a>
+    <a class="btn ghost" href="share-your-experience.html#tool-feedback">Share feedback</a>
+  </div>
+</article>
+
+<article class="card ehr-card" data-ehr-card data-settings="hospital inpatient ed">
+  <h3>MEDITECH <span class="status resource">Resource page attached</span></h3>
+  <p>A page that pairs public-safe product orientation with transition, follow-up, and measurement resources relevant to acute care settings.</p>
+  <div class="tag-row">
+    <span class="tag green">Hospital • inpatient • ED</span>
+    <span class="tag blue">Screen • Transition • Follow-Up</span>
+  </div>
+  <div class="actions">
+    <a class="btn secondary" href="ehr-meditech.html">View profile</a>
+    <a class="btn ghost" href="share-your-experience.html#tool-feedback">Share feedback</a>
+  </div>
+</article>
+
+<article class="card ehr-card" data-ehr-card data-settings="behavioral health community care coordination">
+  <h3>Netsmart <span class="status mapping">Initial mapping</span></h3>
+  <p>A page for teams that need to connect assessment, planning, care coordination, and community follow-through to the systems they already use.</p>
+  <div class="tag-row">
+    <span class="tag green">Behavioral health • community • care coordination</span>
+    <span class="tag blue">Assess • Plan • Follow-Up</span>
+  </div>
+  <div class="actions">
+    <a class="btn secondary" href="ehr-netsmart.html">View profile</a>
+    <a class="btn ghost" href="share-your-experience.html#tool-feedback">Share feedback</a>
+  </div>
+</article>
+
+<article class="card ehr-card" data-ehr-card data-settings="primary care ambulatory specialty">
+  <h3>eClinicalWorks <span class="status feedback">Needs field examples</span></h3>
+  <p>A product profile focused on the practical path from screening and referral to planning, follow-up, and real-world implementation support.</p>
+  <div class="tag-row">
+    <span class="tag green">Primary care • ambulatory • specialty</span>
+    <span class="tag blue">Screen • Transition • Follow-Up</span>
+  </div>
+  <div class="actions">
+    <a class="btn secondary" href="ehr-eclinicalworks.html">View profile</a>
+    <a class="btn ghost" href="share-your-experience.html#tool-feedback">Share feedback</a>
+  </div>
+</article>
+
+  </div>
+</section>
+
+<section class="section two-col">
+  <article class="card">
+    <h2>What every product page should include</h2>
+    <ul class="list-checks">
+      <li>The product name and the version field visitors should include in any submission</li>
+      <li>The care stages most relevant to that product profile</li>
+      <li>Downloadable resources, webinars, and guides that belong on the product page</li>
+      <li>Clear paths to share tool feedback, request help, or start a community conversation</li>
+    </ul>
+  </article>
+  <aside class="aside">
+    <h3 style="margin-top:0">Public-safe language for this section</h3>
+    <p class="small">Avoid language that publicly grades, discredits, or speculates about a vendor. Product pages should guide people toward resources and structured feedback, not create defensiveness.</p>
+  </aside>
+</section>
+
+    <section class="footer"><strong>Prototype note:</strong> This V4 draft is still a static GitHub Pages prototype. Forms are illustrative and meant to show routing, required fields, community moderation rules, and page structure before Salesforce build-out.<div class="footer-links"><a href="training.html">Resources & Events</a><a href="share-your-experience.html">Share Feedback</a><a href="salesforce-builder-handoff.html">Salesforce Handoff</a><a href="https://www.linkedin.com/showcase/spier-suicideprevention/">SPiER on LinkedIn</a></div><div class="small" style="margin-top:10px">© <span id="year"></span> SPiER working draft</div></section>
+  </main>
+  <div class="prototype-badge">Prototype v4</div>
+  <script src="assets/script.js"></script>
+</body>
+</html>

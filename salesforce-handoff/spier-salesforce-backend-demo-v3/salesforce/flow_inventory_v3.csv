@@ -1,0 +1,11 @@
+flow_name,automation_type,primary_object,trigger,purpose
+Create EHR implementation stage set,Record-triggered Flow,SPiER_Implementation__c,On create,Create 8 Stage_Instance__c records and SSC requirement children
+Route portal submission,Record-triggered Flow,Portal_Submission__c,On create/update,Set queue/owner from vendor type + submission type + request type
+Conditional care stage enforcement,Validation/Flow,Portal_Submission__c,On save,Require Care_Stage__c only when Care_Stage_Applicable__c = true
+Provider/EHR enforcement,Validation/Flow,Portal_Submission__c,On save,Require primary EHR mapping for provider organization submissions
+Community shadow record,Record-triggered Flow,Community_Post__c,On create/update,Create/update matching Portal_Submission__c shadow record
+Help request to blocker,Record-triggered Flow,Portal_Submission__c,On create/update,"If EHR help request tied to implementation, create/update Blocker__c"
+Roll up ecosystem mapping,Scheduled/Record-triggered Flow,Account / Ecosystem_Relationship__c,Daily + on change,Refresh related EHR rollups and dashboards
+Stage health recompute,Record-triggered Flow,Requirement_Status__c / Blocker__c,On create/update,Recalculate stage percent complete and health
+Reporting readiness refresh,Scheduled Flow,SPiER_Implementation__c,Daily,Refresh measure-ready fields and summary views
+Event/channel publish,Record-triggered Flow,Event_or_Channel__c,On create/update,"Surface portal-ready events, press, and conference records"

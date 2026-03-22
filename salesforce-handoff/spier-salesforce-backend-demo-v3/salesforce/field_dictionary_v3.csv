@@ -1,0 +1,41 @@
+object_name,field_api_name,field_label,field_type,purpose,example_value
+Account,Vendor_Type__c,Vendor Type,Picklist,Normalized vendor type on Account,EHR vendor
+Account,Primary_EHR_Vendor__c,Primary EHR Vendor,Lookup(Account),Roll non-EHR records back to umbrella EHR where applicable,Epic
+Account,Primary_EHR_Product__c,Primary EHR Product,Lookup(EHR_Product_Map__c)/Text,Normalized product / edition,Epic Ambulatory
+Account,Primary_EHR_Version__c,Primary EHR Version,Text,Exact version/release text for MVP,2025 May
+Account,Settings_Served__c,Settings Served,Text / Multi-Select,Operational context,ED; outpatient BH
+Portal_Submission__c,Submission_Type__c,Submission Type,Picklist,Primary routing and reporting field,Tool Feedback
+Portal_Submission__c,Primary_Vendor_Type__c,Primary Vendor Type,Picklist,Routing + segmentation field,Provider organization
+Portal_Submission__c,Secondary_Role__c,Secondary Role,Picklist,Keeps needs distinct within vendor type,Provider / Care Team
+Portal_Submission__c,Organization_or_Self_Entry__c,Organization or Self Entry,Text,Handles org or independent contributor,North River Health
+Portal_Submission__c,Contact_Name__c,Contact Name,Text,Supports follow-up and deduping,INSERT_CONTACT_NAME
+Portal_Submission__c,Contact_Email__c,Contact Email,Email,Supports follow-up,name@example.org
+Portal_Submission__c,Okay_To_Contact__c,Okay To Contact,Checkbox,Consent to follow up,True
+Portal_Submission__c,Public_Display_Permission__c,Public Display Permission,Picklist,Controls publication and reuse,Anonymous quote only
+Portal_Submission__c,Anonymity_Preference__c,Anonymity Preference,Picklist,Supports privacy for lived experience,Anonymous to public
+Portal_Submission__c,Care_Stage_Applicable__c,Care Stage Applicable,Checkbox,Avoid forcing care stage on non-stage-specific posts,False
+Portal_Submission__c,Care_Stage__c,Care Stage,Picklist,Stage routing when relevant,Transition
+Portal_Submission__c,Tool_or_Workflow_Component__c,Tool or Workflow Component,Text,Tool-level insight and routing,ASQ
+Portal_Submission__c,Permissions_or_Licensing_Blocker__c,Permissions or Licensing Blocker,Picklist,Spot licensing/approval themes,Yes
+Portal_Submission__c,What_Works_Well__c,What Works Well,Long Text Area,Capture strengths to preserve,Assessment routing is clear
+Portal_Submission__c,What_Is_Difficult__c,What Is Difficult,Long Text Area,Capture pain points,Safety plan is hidden
+Portal_Submission__c,Wishlist_or_What_Should_Change__c,Wish List / What Should Change,Long Text Area,Capture desired future state,Need visible transition receipt
+Portal_Submission__c,Request_Type__c,Request Type,Picklist,Operational request lane,Request a site training
+Portal_Submission__c,Submission_Body__c,Submission Body,Long Text Area,Full narrative submission,Full issue description
+Portal_Submission__c,Moderation_Status__c,Moderation Status,Picklist,Community moderation workflow,Pending review
+Portal_Submission__c,Routing_Queue__c,Routing Queue,Lookup(Queue)/Picklist,Assignment destination,Provider Queue
+Portal_Submission__c,Related_Implementation__c,Related Implementation,Lookup(SPiER_Implementation__c),Connect portal submission to EHR milestone program,Epic BH Implementation
+SPiER_Implementation__c,Implementation_Name__c,Implementation Name,Text,EHR implementation program name,Epic ambulatory suicide-safer care
+SPiER_Implementation__c,Setting_Profile__c,Setting Profile,Picklist,Ambulatory/Community/ED-Inpatient,Ambulatory / primary care
+SPiER_Implementation__c,Implementation_Channel__c,Implementation Channel,Picklist,Native / SMART app / CDS rules / hybrid,Native workflow build
+SPiER_Implementation__c,Overall_Status__c,Overall Status,Picklist,Program status,In Progress
+SPiER_Implementation__c,Current_Stage__c,Current Stage,Picklist,Highest active stage still open,Plan
+Stage_Instance__c,Stage_Code__c,Stage Code,Text/Picklist,One of the 8 SPiER stages,Screen
+Stage_Instance__c,Milestone_Name__c,Milestone Name,Text,Stage tile title,Screening foundation live
+Stage_Instance__c,Status__c,Stage Status,Picklist,Status of stage tile,Blocked
+Stage_Instance__c,Percent_Complete__c,Percent Complete,Formula/Percent,Completion rollup,50%
+Stage_Instance__c,Required_Output_Range__c,Required Outputs,Text,SSC range for stage,SSC-001–SSC-007
+Requirement_Status__c,Requirement_Id__c,Requirement ID,Text,SSC-001..SSC-048,SSC-025
+Requirement_Status__c,Data_Element__c,Data Element,Text,Technical workbook data element,Safety plan status
+Requirement_Status__c,Status__c,Requirement Status,Picklist,Progress state,Accepted
+Requirement_Status__c,Evidence_Status__c,Evidence Status,Picklist,Proof attached/reviewed,Reviewed
